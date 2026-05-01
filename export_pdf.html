@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exporting PDF...</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 40px 60px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 { margin-bottom: 8px; color: #1a1a2e; }
+    p  { color: #666; margin-bottom: 24px; }
+    .btn {
+      background: #0078d4;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #005fa3; }
+    .note { font-size: 12px; color: #999; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>📄 Save Page as PDF</h2>
+    <p>Click the button below, then choose <strong>Save as PDF</strong> in the print dialog.</p>
+    <button class="btn" onclick="triggerPrint()">🖨️ Print / Save as PDF</button>
+    <div class="note">
+      In the print dialog → Destination → <strong>Save as PDF</strong> → Save
+    </div>
+  </div>
+
+  <script>
+    function triggerPrint() {
+      // Try to print the opener (Power BI tab) if opened as popup
+      if (window.opener && !window.opener.closed) {
+        window.opener.focus();
+        window.opener.print();
+      } else {
+        // Fallback: just print this tab (user should have Power BI as previous tab)
+        alert("Please go back to your Power BI tab and press Ctrl+P, then Save as PDF.");
+      }
+    }
+
+    // Auto-trigger after 1 second if opened from Power BI button
+    window.onload = function () {
+      setTimeout(function () {
+        if (window.opener && !window.opener.closed) {
+          window.opener.focus();
+          window.opener.print();
+        }
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
